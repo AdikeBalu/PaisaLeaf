@@ -30,3 +30,9 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+# Local-only docs & scripts
+docs/
+scripts/
+agents.md
+start-paisaleaf.bat
