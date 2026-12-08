@@ -30,14 +30,14 @@ interface FormErrors {
 
 export function TransactionEditor({ initial, defaults, onClose }: TransactionEditorProps) {
   const { data, addTransaction, updateTransaction, deleteTransaction } = useStore()
-  const { toast, confirm } = useUI()
+  const { toast, confirm, openTransactionEditor } = useUI()
 
   const initialType: TxType = initial?.type ?? defaults?.type ?? 'expense'
   const initialCategories =
     initialType === 'expense' ? data.expenseCategories : data.incomeCategories
 
   const [type, setType] = useState<TxType>(initialType)
-  const [name, setName] = useState(initial?.name ?? '')
+  const [name, setName] = useState(initial?.name ?? defaults?.name ?? '')
   const [amount, setAmount] = useState(
     initial ? amountInputValue(initial.amount) : defaults?.amount ? amountInputValue(defaults.amount) : '',
   )
@@ -64,7 +64,7 @@ export function TransactionEditor({ initial, defaults, onClose }: TransactionEdi
       ? initialMethodId
       : (data.paymentMethods[0]?.id ?? ''),
   )
-  const [notes, setNotes] = useState(initial?.notes ?? '')
+  const [notes, setNotes] = useState(initial?.notes ?? defaults?.notes ?? '')
   const [errors, setErrors] = useState<FormErrors>({})
 
   const categories = type === 'expense' ? data.expenseCategories : data.incomeCategories
@@ -157,9 +157,7 @@ export function TransactionEditor({ initial, defaults, onClose }: TransactionEdi
     if (!initial) return
     const draft = buildDraft()
     if (!draft) return
-    addTransaction(draft)
-    toast('Transaction duplicated.', 'success')
-    onClose()
+    openTransactionEditor(null, draft)
   }
 
   const handleDelete = async () => {

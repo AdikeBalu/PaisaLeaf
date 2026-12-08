@@ -81,6 +81,7 @@ interface StoreValue {
   updateProfile: (patch: Partial<UserProfile>) => void
   autoBackups: AutoBackupEntry[]
   setBackupSchedule: (schedule: BackupSchedule) => void
+  backupNow: () => Promise<AutoBackupEntry>
   markBackup: (kind: 'local' | 'restore', bytes?: number) => void
   replaceData: (next: AppData | unknown) => AppData
   clearSample: () => number
@@ -474,16 +475,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
-  useEffect(() => {
-    if (!hydrated || autoBackupInFlight.current) return
-    const schedule = data.backup.schedule ?? 'manual'
-    if (schedule === 'manual') return
-    const intervalMs =
-      schedule === 'daily' ? 24 * 60 * 60 * 1000 : 7 * 24 * 60 * 60 * 1000
-    const lastMs = data.backup.lastLocalAt ? Date.parse(data.backup.lastLocalAt) : NaN
-    if (Number.isFinite(lastMs) && Date.now() - lastMs < intervalMs) return
-
-    autoBackupInFlight.current = true
+  const backupNow = useCallback(async (): Promise<AutoBackupEntry> => {
     const now = new Date().toISOString()
     const payload = serializeBackup(buildBackup(data))
     const bytes = new Blob([payload]).size
@@ -494,16 +486,26 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       txCount: data.transactions.length,
       payload,
     }
+    const snapshots = await saveAutoBackupSnapshot(entry)
+    setAutoBackups(snapshots)
+    markBackup('local', bytes)
+    return entry
+  }, [data, markBackup])
 
-    void saveAutoBackupSnapshot(entry)
-      .then((snapshots) => {
-        setAutoBackups(snapshots)
-        markBackup('local', bytes)
-      })
-      .finally(() => {
-        autoBackupInFlight.current = false
-      })
-  }, [hydrated, data, markBackup])
+  useEffect(() => {
+    if (!hydrated || autoBackupInFlight.current) return
+    const schedule = data.backup.schedule ?? 'manual'
+    if (schedule === 'manual') return
+    const intervalMs =
+      schedule === 'daily' ? 24 * 60 * 60 * 1000 : 7 * 24 * 60 * 60 * 1000
+    const lastMs = data.backup.lastLocalAt ? Date.parse(data.backup.lastLocalAt) : NaN
+    if (Number.isFinite(lastMs) && Date.now() - lastMs < intervalMs) return
+
+    autoBackupInFlight.current = true
+    void backupNow().finally(() => {
+      autoBackupInFlight.current = false
+    })
+  }, [hydrated, data.backup.schedule, data.backup.lastLocalAt, backupNow])
 
   const value = useMemo<StoreValue>(
     () => ({
@@ -526,6 +528,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setPaymentMethodPreference,
       updateProfile,
       setBackupSchedule,
+      backupNow,
       markBackup,
       replaceData,
       clearSample,
@@ -551,6 +554,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setPaymentMethodPreference,
       updateProfile,
       setBackupSchedule,
+      backupNow,
       markBackup,
       replaceData,
       clearSample,

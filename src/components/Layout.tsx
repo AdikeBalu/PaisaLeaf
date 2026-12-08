@@ -66,23 +66,18 @@ export function Layout({ route, children }: LayoutProps) {
 
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase()
-    const pages = q
-      ? ROUTES.filter((item) => item.label.toLowerCase().includes(q))
-      : ROUTES
-    const txs = q
-      ? data.transactions
-          .filter((tx) => {
-            const cat = categoryMap.get(tx.categoryId) ?? ''
-            return (
-              tx.name.toLowerCase().includes(q) ||
-              tx.notes.toLowerCase().includes(q) ||
-              cat.toLowerCase().includes(q)
-            )
-          })
-          .sort((a, b) => b.date.localeCompare(a.date))
-          .slice(0, 8)
-      : []
-    return { pages, txs }
+    if (!q) return []
+    return data.transactions
+      .filter((tx) => {
+        const cat = categoryMap.get(tx.categoryId) ?? ''
+        return (
+          tx.name.toLowerCase().includes(q) ||
+          tx.notes.toLowerCase().includes(q) ||
+          cat.toLowerCase().includes(q)
+        )
+      })
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .slice(0, 8)
   }, [searchQuery, data.transactions, categoryMap])
 
   const moneyRoutes = ROUTES.filter((item) => item.group === 'money')
@@ -323,18 +318,18 @@ export function Layout({ route, children }: LayoutProps) {
               ref={searchInputRef}
               type="search"
               className="input search-input"
-              placeholder="Search transactions, categories, or pages"
-              aria-label="Search transactions, categories, or pages"
+              placeholder="Search transactions or categories"
+              aria-label="Search transactions or categories"
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
             />
           </div>
 
-          {searchResults.txs.length > 0 && (
+          {searchResults.length > 0 && (
             <div className="app-search-group">
               <p className="app-search-label">Transactions</p>
               <div className="app-search-list">
-                {searchResults.txs.map((tx) => (
+                {searchResults.map((tx) => (
                   <button
                     key={tx.id}
                     type="button"
@@ -361,35 +356,9 @@ export function Layout({ route, children }: LayoutProps) {
             </div>
           )}
 
-          {searchResults.pages.length > 0 && (
-            <div className="app-search-group">
-              <p className="app-search-label">Pages</p>
-              <div className="app-search-list">
-                {searchResults.pages.map((item) => (
-                  <a
-                    key={item.key}
-                    href={`#/${item.key}`}
-                    className="nav-sheet-link"
-                    onClick={closeAppSearch}
-                  >
-                    <span className="nav-sheet-icon">
-                      <Icon name={item.icon} size={18} />
-                    </span>
-                    <span className="nav-sheet-link-text">
-                      <span>{item.label}</span>
-                    </span>
-                    <CaretRight size={15} />
-                  </a>
-                ))}
-              </div>
-            </div>
+          {searchQuery.trim() !== '' && searchResults.length === 0 && (
+            <p className="app-search-empty">No matching transactions.</p>
           )}
-
-          {searchQuery.trim() !== '' &&
-            searchResults.txs.length === 0 &&
-            searchResults.pages.length === 0 && (
-              <p className="app-search-empty">No matching pages or transactions.</p>
-            )}
         </div>
       </Modal>
 

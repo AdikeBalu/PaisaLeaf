@@ -4,7 +4,6 @@ import {
   ArrowUpRight,
   CaretRight,
   MagnifyingGlass,
-  Plus,
   TrendUp,
 } from '@phosphor-icons/react'
 import { useStore } from '../store/StoreProvider'
@@ -46,6 +45,7 @@ import { DonutChart, Sparkline } from '../components/charts'
 import { EmptyState } from '../components/EmptyState'
 import { InsightCard, InsightEmpty } from '../components/InsightCard'
 import { Icon } from '../components/Icon'
+import { QuickAddTransaction } from '../components/QuickAddTransaction'
 
 function changeText(current: number, previous: number, previousLabel: string): string {
   if (previous === 0 && current === 0) return 'No activity last month'
@@ -149,10 +149,6 @@ export function Dashboard() {
     return top
   }, [breakdown])
 
-  const trackedMonths = useMemo(
-    () => new Set(data.transactions.map((tx) => tx.date.slice(0, 7))).size,
-    [data.transactions],
-  )
 
   const rate = savingsRate(monthTotals.income, monthTotals.expense)
   const monthState = isCurrentFinancialMonth(selectedMonth, monthStartDay)
@@ -193,14 +189,6 @@ export function Dashboard() {
               onChange={setSelectedMonth}
               startDay={monthStartDay}
             />
-            <button
-              type="button"
-              className="btn btn-primary desktop-only"
-              onClick={() => openTransactionEditor()}
-            >
-              <Plus size={16} weight="bold" />
-              Transaction
-            </button>
           </>
         }
       />
@@ -210,17 +198,17 @@ export function Dashboard() {
           <div className="balance-orbit balance-orbit--one" aria-hidden="true" />
           <div className="balance-orbit balance-orbit--two" aria-hidden="true" />
           <div className="balance-head">
-            <span className="balance-label">Net cash flow</span>
-            <span className="balance-chip">
-              {trackedMonths > 0 ? `${pluralize(trackedMonths, 'month')} tracked` : 'Fresh start'}
-            </span>
+            <span className="balance-label">Net this month</span>
+            <span className="balance-chip">{monthLongLabel(selectedMonth)}</span>
           </div>
-          <p className="balance-amount">{formatINR(allTotals.net)}</p>
+          <p className="balance-amount">
+            {formatSignedINR(monthTotals.net, monthTotals.net >= 0 ? 'income' : 'expense')}
+          </p>
           <div className="balance-foot">
             <div className="balance-stat">
-              <span>Net this month</span>
-              <strong data-positive={monthTotals.net >= 0}>
-                {formatSignedINR(monthTotals.net, monthTotals.net >= 0 ? 'income' : 'expense')}
+              <span>All-time net</span>
+              <strong data-positive={allTotals.net >= 0}>
+                {formatSignedINR(allTotals.net, allTotals.net >= 0 ? 'income' : 'expense')}
               </strong>
             </div>
             <div className="balance-stat">
@@ -357,7 +345,8 @@ export function Dashboard() {
         </article>
       </div>
 
-      <div className="dash-insights-grid">
+      <div className="dash-sections">
+        <div className="dash-insights-grid">
         <section className="card insights-panel">
           <SectionHeader
             title="Monthly insights"
@@ -421,9 +410,11 @@ export function Dashboard() {
       </div>
 
       <div className="dash-lower-grid">
+        <QuickAddTransaction />
+
         <section className="card breakdown-card">
           <SectionHeader
-            title={breakdownType === 'expense' ? 'Where it went' : 'Where it came from'}
+            title={breakdownType === 'expense' ? 'Where it went' : 'Where it came'}
             action={
               <a className="text-link" href="#/reports">
                 Reports
@@ -508,6 +499,7 @@ export function Dashboard() {
             />
           )}
         </section>
+      </div>
       </div>
     </>
   )

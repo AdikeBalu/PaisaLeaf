@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import {
   CircleNotch,
-  DownloadSimple,
   HardDrives,
   ShieldCheck,
   Trash,
@@ -28,12 +27,10 @@ import { RestoreDialog } from './RestoreDialog'
 import { Icon } from './Icon'
 
 import type { BackupSchedule } from '../types'
-import type { AutoBackupEntry } from '../lib/db'
 
 type ExportFormat = 'json' | 'csv' | 'xlsx'
 
-const SCHEDULE_OPTIONS: { key: BackupSchedule; label: string }[] = [
-  { key: 'manual', label: 'Manual' },
+const SCHEDULE_OPTIONS: { key: Exclude<BackupSchedule, 'manual'>; label: string }[] = [
   { key: 'daily', label: 'Daily' },
   { key: 'weekly', label: 'Weekly' },
 ]
@@ -45,7 +42,7 @@ const EXPORT_FORMATS: Record<
   json: {
     label: 'JSON',
     note: 'Restorable Full Backup',
-    actionLabel: 'Download backup',
+    actionLabel: 'Download',
   },
   csv: {
     label: 'CSV',
@@ -60,7 +57,7 @@ const EXPORT_FORMATS: Record<
 }
 
 export function BackupPanel() {
-  const { data, autoBackups, setBackupSchedule, replaceData, markBackup, clearSample, resetAll } =
+  const { data, setBackupSchedule, backupNow, replaceData, markBackup, clearSample, resetAll } =
     useStore()
   const { toast, confirm } = useUI()
   const [busy, setBusy] = useState<string | null>(null)
@@ -188,20 +185,14 @@ export function BackupPanel() {
 
   const schedule: BackupSchedule = data.backup.schedule ?? 'manual'
 
-  const handleRestoreSnapshot = (entry: AutoBackupEntry) => {
-    setRestoreErrors([])
-    const validation = parseBackupText(entry.payload)
-    if (!validation.ok || !validation.data) {
-      toast('That auto-backup could not be read.', 'error')
-      return
+  const handleBackupNow = async () => {
+    setBusy('backup-now')
+    try {
+      const entry = await backupNow()
+      toast(`Backup saved (${formatBytes(entry.bytes)}).`)
+    } finally {
+      setBusy(null)
     }
-    setRestore(validation)
-  }
-
-  const handleDownloadSnapshot = (entry: AutoBackupEntry) => {
-    const stamp = entry.createdAt.slice(0, 10)
-    downloadText(`paisaleaf-auto-backup-${stamp}.json`, entry.payload, 'application/json')
-    toast(`Backup downloaded (${formatBytes(entry.bytes)}).`)
   }
 
   return (
@@ -258,15 +249,11 @@ export function BackupPanel() {
             </div>
             <button
               type="button"
-              className="btn btn-primary"
+              className="btn btn-primary backup-action-btn"
               onClick={handleExport}
               disabled={busy === exportFormat}
             >
-              {busy === exportFormat ? (
-                <CircleNotch size={16} className="spin" />
-              ) : (
-                <DownloadSimple size={16} weight="bold" />
-              )}
+              {busy === exportFormat && <CircleNotch size={16} className="spin" />}
               {activeExport.actionLabel}
             </button>
           </div>
@@ -285,9 +272,11 @@ export function BackupPanel() {
                     data-active={schedule === option.key}
                     aria-pressed={schedule === option.key}
                     onClick={() => {
-                      setBackupSchedule(option.key)
+                      const next: BackupSchedule =
+                        schedule === option.key ? 'manual' : option.key
+                      setBackupSchedule(next)
                       toast(
-                        option.key === 'manual'
+                        next === 'manual'
                           ? 'Auto backup turned off.'
                           : `Auto backup set to ${option.label.toLowerCase()}.`,
                         'info',
@@ -298,40 +287,16 @@ export function BackupPanel() {
                   </button>
                 ))}
               </div>
+              <button
+                type="button"
+                className="btn btn-primary backup-action-btn"
+                onClick={handleBackupNow}
+                disabled={busy === 'backup-now'}
+              >
+                {busy === 'backup-now' && <CircleNotch size={14} className="spin" />}
+                Backup Now
+              </button>
             </div>
-
-            {autoBackups.length > 0 && (
-              <div className="backup-snapshots" aria-label="Recent auto-backups">
-                {autoBackups.map((entry) => (
-                  <div className="backup-snapshot-row" key={entry.id}>
-                    <div className="backup-snapshot-meta">
-                      <strong>{formatDateTime(entry.createdAt)}</strong>
-                      <small>
-                        {pluralize(entry.txCount, 'transaction')} · {formatBytes(entry.bytes)}
-                      </small>
-                    </div>
-                    <div className="backup-snapshot-actions">
-                      <button
-                        type="button"
-                        className="icon-btn"
-                        onClick={() => handleDownloadSnapshot(entry)}
-                        aria-label={`Download backup from ${formatDateTime(entry.createdAt)}`}
-                        title="Download"
-                      >
-                        <DownloadSimple size={15} />
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-secondary btn-sm"
-                        onClick={() => handleRestoreSnapshot(entry)}
-                      >
-                        Restore
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
           </div>
 
           <div className="backup-subsection">

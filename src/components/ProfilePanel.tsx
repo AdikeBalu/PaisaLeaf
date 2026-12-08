@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { Camera, CaretDown, Check, Trash, UserCircle } from '@phosphor-icons/react'
+import { Camera, CaretDown, Trash, UserCircle } from '@phosphor-icons/react'
 import { useStore } from '../store/StoreProvider'
 import { useUI } from '../store/UIContext'
 import { DATE_FORMATS } from '../lib/date'
@@ -182,7 +182,6 @@ export function ProfilePanel() {
           Reset
         </button>
         <button type="submit" className="btn btn-primary">
-          <Check size={15} weight="bold" />
           Save
         </button>
       </div>
