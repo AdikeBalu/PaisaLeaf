@@ -1,0 +1,135 @@
+# Build a Simple Indian Personal Expense Tracker
+
+Create a clean, modern, minimal personal expense tracker app called **FinTrack**.
+
+The app should help a single user manage daily income and expenses, monitor monthly budgets, and understand spending habits.
+
+## 1. Dashboard
+
+- Display total balance, monthly income, and monthly expenses.
+- Show monthly savings.
+- Display budget usage and remaining budget.
+- Show recent transactions.
+- Include a monthly expense breakdown chart.
+- Allow switching between months.
+
+## 2. Add Transactions
+
+Allow users to add, edit, and delete income and expense transactions.
+
+Each transaction must have:
+
+- Name
+- Date
+- Amount (₹ INR)
+- Category
+- Payment method
+- Notes
+
+Provide a simple toggle to switch between Income and Expense.
+
+Default the date to today.
+
+## 3. Categories
+
+Maintain separate categories for income and expenses.
+
+**Expense categories:**
+
+- Food: Groceries, Restaurants, Swiggy, Zomato
+- Transport: Petrol, Auto, Cab, Bus, Metro
+- Housing: Rent, Electricity, Water, Gas
+- Shopping: Clothing, Electronics, Household
+- Bills: Mobile, Internet, Subscriptions
+- Health: Medicines, Doctor, Hospital
+- Lifestyle: Movies, Travel, Entertainment
+- Financial: EMI, Loan, Insurance
+- Personal: Education, Gifts, Miscellaneous
+
+**Income categories:**
+
+- Salary
+- Freelance
+- Business
+- Interest
+- Investments
+- Gifts
+- Other income
+
+Users must be able to add, edit, and delete categories independently for income and expenses. Categories should have icons.
+
+## 4. Payment Methods
+
+Include default payment methods:
+
+- Cash
+- Credit Card
+
+Allow users to add, edit, and delete additional payment methods such as UPI, Debit Card, Bank Transfer, and Wallet.
+
+Provide a dedicated Payment Methods section under Settings.
+
+## 5. Transaction History
+
+- Display all transactions in chronological order.
+- Clearly distinguish income and expenses.
+- Show transaction name, date, category, payment method, and amount.
+- Allow searching transactions by name.
+- Provide filters for month, date range, type, category, and payment method.
+- Allow editing and deleting transactions.
+
+## 6. Monthly Budgets
+
+- Allow users to set an overall monthly expense budget.
+- Allow separate budgets for individual expense categories.
+- Display spent amount, remaining amount, and percentage used.
+- Show visual progress indicators.
+- Highlight budgets approaching or exceeding their limits.
+- Allow users to edit budgets for each month.
+
+## 7. Reports and Charts
+
+Provide simple visual financial reports:
+
+- Monthly income vs expenses.
+- Category-wise expense breakdown.
+- Monthly spending trends.
+- Payment method breakdown.
+- Monthly savings trends.
+
+Allow users to switch between months and view historical reports.
+
+## 8. Settings
+
+Include:
+
+- Manage expense categories.
+- Manage income categories.
+- Manage payment methods.
+- Set a monthly overall budget.
+- Currency: Indian Rupee (₹).
+- Light and dark themes.
+
+## 9. Design and User Experience
+
+- Modern, minimal, premium-looking interface.
+- Mobile-first, responsive design.
+- Simple navigation with Dashboard, Add Transactions, Categories, Transaction History, Reports, and Settings.
+- Use a clean white or soft neutral background with subtle green accents.
+- Use green for income and red for expenses.
+- Display amounts in Indian number format, such as ₹1,25,000.
+- Use readable typography, rounded cards, clean icons, and simple charts.
+- Make adding a transaction quick and effortless
+- Avoid clutter, unnecessary animations, and complicated financial terminology.
+
+## 10. Important Requirements
+
+- This is a personal-use application for a single user.
+- All information should remain stored locally on the device.
+- The app should work without an internet connection after loading.
+- No registration, login, cloud sync, or bank integration.
+- No backup or restore functionality in this MVP.
+- Dashboard figures, budgets, transaction history, and reports must update automatically whenever transactions are added, edited, or deleted.
+- Include realistic sample data initially to demonstrate the interface, with an option to clear the sample data.
+
+**Final goal:** Build a fully functional, polished personal expense tracker that is simple enough to use every day, with all the features listed above.
