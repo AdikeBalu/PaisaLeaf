@@ -26,6 +26,15 @@ PaisaLeaf is a fast, client-only personal finance web app and Progressive Web Ap
 | **Themes, Motion & Offline PWA** | Light (*Soft beige & sage teal*) and Dark (*Obsidian dark & emerald*) themes, Apple-minimal spring transitions, responsive mobile/desktop UI, and offline app-shell caching |
 | **Showcase Landing Page** | Dedicated editorial landing page at `/landing.html` with GSAP ScrollTrigger animations and a dense bento grid |
 
+## 🎨 Design & Brand
+
+- **Logo (`5D · Monoline Ribbon`):** Continuous single-stroke Indian Rupee (`₹`) emblem whose top bar loops into a botanical leaf, used across the desktop sidebar, mobile topbar, Settings About card, browser favicon (`public/favicon.svg`), and PWA/Apple Touch icons (`public/icons/`).
+- **Typography:** **Plus Jakarta Sans** (`400–800`) loaded via Google Fonts with `Manrope Variable` bundled as an offline fallback, paired with `tabular-nums` for aligned INR figures (`₹1,00,000`).
+- **Themes & Surfaces:**
+  - **Light:** Soft beige & sage teal (`#F4EEE1` canvas, `#FFFDF7` cards, `#3B6959` primary green).
+  - **Dark:** Obsidian dark & emerald (`#0B0B0D` canvas, `#161619` cards, `#6AD3AE` accent).
+- **Motion & Shape System:** Frosted-glass sidebar/modals (`backdrop-filter`), consistent `999px` pill buttons, `18px` cards, staggered entrance choreography, and spring-curve transitions (`cubic-bezier(0.32, 0.72, 0, 1)`) with `prefers-reduced-motion` support.
+
 ## 🔒 Privacy & Architecture
 
 - **Zero backend:** No authentication, no telemetry, no analytics, and no external API requests during normal use.
