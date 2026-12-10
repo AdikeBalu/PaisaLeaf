@@ -3,6 +3,7 @@ import type {
   BackupMeta,
   BackupSchedule,
   Category,
+  DriveAutoBackupMode,
   MonthlyBudget,
   PaymentMethod,
   ThemeMode,
@@ -98,6 +99,11 @@ export function normalizeBackupMeta(raw: unknown): BackupMeta {
     lastLocalBytes:
       typeof raw.lastLocalBytes === 'number' && Number.isFinite(raw.lastLocalBytes)
         ? raw.lastLocalBytes
+        : undefined,
+    lastDriveAt: strings('lastDriveAt'),
+    lastDriveBytes:
+      typeof raw.lastDriveBytes === 'number' && Number.isFinite(raw.lastDriveBytes)
+        ? raw.lastDriveBytes
         : undefined,
     schedule,
   }
@@ -345,6 +351,11 @@ export function normalizeAppData(raw: unknown): NormalizedData {
     lastCategoryByType.income = lastCategoryByTypeRaw.income
   }
 
+  const driveAutoBackup: DriveAutoBackupMode =
+    settingsSource.driveAutoBackup === 'daily' || settingsSource.driveAutoBackup === 'weekly'
+      ? settingsSource.driveAutoBackup
+      : 'off'
+
   return {
     data: {
       version: CURRENT_SCHEMA_VERSION,
@@ -358,6 +369,7 @@ export function normalizeAppData(raw: unknown): NormalizedData {
         theme: normalizeTheme(settingsSource.theme),
         ...(lastPaymentMethodId ? { lastPaymentMethodId } : {}),
         ...(Object.keys(lastCategoryByType).length > 0 ? { lastCategoryByType } : {}),
+        driveAutoBackup,
       },
       profile: normalizeProfile(source.profile),
       backup: normalizeBackupMeta(source.backup),

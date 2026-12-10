@@ -1,8 +1,19 @@
-import { useEffect, useState } from 'react'
-import { StoreProvider } from './store/StoreProvider'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { StoreProvider, useStore } from './store/StoreProvider'
+import { useUI } from './store/UIContext'
 import { UIProvider } from './store/UIProvider'
 import { Layout } from './components/Layout'
 import { PWAStatus } from './components/PWAStatus'
+import { backupFileName, buildBackup, serializeBackup } from './lib/backup'
+import {
+  getRememberedDriveEmail,
+  hasDriveToken,
+  isBackupDue,
+  isDriveConfigured,
+  isDriveUploadInFlight,
+  requestDriveToken,
+  uploadBackup,
+} from './lib/drive'
 import { routeFromHash, ROUTES, type RouteKey } from './lib/routes'
 import { useTheme } from './lib/useTheme'
 import { Dashboard } from './pages/Dashboard'
@@ -29,9 +40,59 @@ function useHashRoute(): RouteKey {
   return route
 }
 
+function useDriveAutoBackup() {
+  const { data, hydrated, markBackup, setDriveNeedsReconnect } = useStore()
+  const { toast } = useUI()
+  const attemptedThisSession = useRef(false)
+  const dataRef = useRef(data)
+  dataRef.current = data
+
+  const runCheck = useCallback(async () => {
+    if (!hydrated || !isDriveConfigured()) return
+    const current = dataRef.current
+    const mode = current.settings.driveAutoBackup ?? 'off'
+    if (mode === 'off') return
+    if (!hasDriveToken() && !getRememberedDriveEmail()) return
+    if (!isBackupDue(current.backup.lastDriveAt, mode)) return
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return
+    if (isDriveUploadInFlight() || attemptedThisSession.current) return
+
+    attemptedThisSession.current = true
+    try {
+      await requestDriveToken({ silent: true })
+      const payload = serializeBackup(buildBackup(dataRef.current))
+      const bytes = new Blob([payload]).size
+      const uploaded = await uploadBackup(payload, backupFileName(), {
+        allowInteractiveRefresh: false,
+      })
+      markBackup('drive', uploaded.size || bytes)
+      setDriveNeedsReconnect(false)
+      toast('Drive backup saved.', 'info')
+    } catch {
+      setDriveNeedsReconnect(true)
+    }
+  }, [hydrated, markBackup, setDriveNeedsReconnect, toast])
+
+  useEffect(() => {
+    void runCheck()
+  }, [runCheck])
+
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        void runCheck()
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibilityChange)
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange)
+  }, [runCheck])
+}
+
 function AppShell() {
   const route = useHashRoute()
   useTheme()
+  useDriveAutoBackup()
 
   useEffect(() => {
     window.scrollTo(0, 0)

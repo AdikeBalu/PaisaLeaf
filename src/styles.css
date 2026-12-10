@@ -5553,6 +5553,135 @@ input[type='date']::-webkit-calendar-picker-indicator:hover {
   flex-shrink: 0;
 }
 
+/* Google Drive backup card ----------------------------------------- */
+
+.drive-badge--connected {
+  background: var(--green-tint);
+  border-color: color-mix(in srgb, var(--green) 28%, var(--line));
+  color: var(--green);
+}
+
+.drive-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.drive-stat-line strong {
+  color: var(--ink);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.drive-reconnect-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 10px 13px;
+  border: 1px solid color-mix(in srgb, var(--amber) 35%, var(--line));
+  border-radius: 12px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 12.5px;
+  font-weight: 680;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.drive-reconnect-banner:hover:not(:disabled) {
+  border-color: var(--amber);
+}
+
+.drive-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.drive-actions .btn {
+  min-height: 44px;
+}
+
+.drive-pill-btn {
+  border-radius: 999px;
+  padding-inline: 22px;
+}
+
+.drive-disconnect-btn {
+  color: var(--muted);
+}
+
+.drive-wa-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.drive-wa-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: 54px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.drive-wa-row--button {
+  width: 100%;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+
+.drive-wa-row--button:hover:not(:disabled) {
+  background: var(--card-soft);
+}
+
+.drive-wa-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.drive-wa-title {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.drive-wa-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  word-break: break-word;
+}
+
+.drive-wa-caret {
+  color: var(--faint);
+  flex-shrink: 0;
+}
+
+.drive-radio-row {
+  min-height: 44px;
+  align-items: center;
+}
+
 .file-drop {
   display: flex;
   align-items: center;

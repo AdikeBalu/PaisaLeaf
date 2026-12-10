@@ -21,11 +21,15 @@ export interface UserProfile {
 
 export type BackupSchedule = 'manual' | 'daily' | 'weekly'
 
+export type DriveAutoBackupMode = 'off' | 'daily' | 'weekly'
+
 /** Metadata about user-initiated and scheduled backups. Additive and optional on older data. */
 export interface BackupMeta {
   lastLocalAt?: string
   lastRestoreAt?: string
   lastLocalBytes?: number
+  lastDriveAt?: string
+  lastDriveBytes?: number
   schedule?: BackupSchedule
 }
 
@@ -68,6 +72,8 @@ export interface AppSettings {
   lastPaymentMethodId?: string
   /** Last category chosen per transaction type. */
   lastCategoryByType?: Partial<Record<TxType, string>>
+  /** Automatic Google Drive backup cadence. Defaults to 'off'. */
+  driveAutoBackup?: DriveAutoBackupMode
 }
 
 export interface AppData {

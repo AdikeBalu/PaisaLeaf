@@ -23,6 +23,7 @@ import { storedBytes } from '../lib/storage'
 import { formatDateTime } from '../lib/date'
 import { pluralize } from '../lib/format'
 import { FileDrop } from './FileDrop'
+import { DriveCard } from './DriveCard'
 import { RestoreDialog } from './RestoreDialog'
 import { Icon } from './Icon'
 
@@ -330,6 +331,8 @@ export function BackupPanel() {
             )}
           </div>
         </section>
+
+        <DriveCard onRestoreValidation={(validation) => setRestore(validation)} />
 
         <section className="card settings-card">
           <div className="card-head">

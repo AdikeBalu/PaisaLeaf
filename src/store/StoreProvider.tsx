@@ -13,6 +13,7 @@ import type {
   BackupMeta,
   BackupSchedule,
   Category,
+  DriveAutoBackupMode,
   PaymentMethod,
   ThemeMode,
   Transaction,
@@ -63,6 +64,7 @@ export interface DeletePaymentResult {
 
 interface StoreValue {
   data: AppData
+  hydrated: boolean
   addTransaction: (draft: TransactionDraft) => Transaction
   updateTransaction: (id: string, draft: TransactionDraft) => void
   deleteTransaction: (id: string) => void
@@ -81,8 +83,11 @@ interface StoreValue {
   updateProfile: (patch: Partial<UserProfile>) => void
   autoBackups: AutoBackupEntry[]
   setBackupSchedule: (schedule: BackupSchedule) => void
+  setDriveAutoBackup: (mode: DriveAutoBackupMode) => void
+  driveNeedsReconnect: boolean
+  setDriveNeedsReconnect: (value: boolean) => void
   backupNow: () => Promise<AutoBackupEntry>
-  markBackup: (kind: 'local' | 'restore', bytes?: number) => void
+  markBackup: (kind: 'local' | 'restore' | 'drive', bytes?: number) => void
   replaceData: (next: AppData | unknown) => AppData
   clearSample: () => number
   resetAll: () => void
@@ -106,6 +111,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<AppData>(() => loadData())
   const [hydrated, setHydrated] = useState(false)
   const [autoBackups, setAutoBackups] = useState<AutoBackupEntry[]>([])
+  const [driveNeedsReconnect, setDriveNeedsReconnect] = useState(false)
   const autoBackupInFlight = useRef(false)
   const initialData = useRef(data)
   const localSavedAtAtBoot = useRef<number | null>(loadLocalSavedAt())
@@ -437,14 +443,24 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }))
   }, [])
 
+  const setDriveAutoBackup = useCallback((driveAutoBackup: DriveAutoBackupMode) => {
+    setData((prev) => ({
+      ...prev,
+      settings: { ...prev.settings, driveAutoBackup },
+    }))
+  }, [])
+
   const markBackup = useCallback(
-    (kind: 'local' | 'restore', bytes?: number) => {
+    (kind: 'local' | 'restore' | 'drive', bytes?: number) => {
       const now = new Date().toISOString()
       setData((prev) => {
         const backup: BackupMeta = { ...prev.backup }
         if (kind === 'local') {
           backup.lastLocalAt = now
           if (typeof bytes === 'number') backup.lastLocalBytes = bytes
+        } else if (kind === 'drive') {
+          backup.lastDriveAt = now
+          if (typeof bytes === 'number') backup.lastDriveBytes = bytes
         } else {
           backup.lastRestoreAt = now
         }
@@ -509,6 +525,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const value = useMemo<StoreValue>(
     () => ({
       data,
+      hydrated,
       autoBackups,
       addTransaction,
       updateTransaction,
@@ -527,6 +544,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setPaymentMethodPreference,
       updateProfile,
       setBackupSchedule,
+      setDriveAutoBackup,
+      driveNeedsReconnect,
+      setDriveNeedsReconnect,
       backupNow,
       markBackup,
       replaceData,
@@ -535,6 +555,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }),
     [
       data,
+      hydrated,
       autoBackups,
       addTransaction,
       updateTransaction,
@@ -553,6 +574,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setPaymentMethodPreference,
       updateProfile,
       setBackupSchedule,
+      setDriveAutoBackup,
+      driveNeedsReconnect,
       backupNow,
       markBackup,
       replaceData,
