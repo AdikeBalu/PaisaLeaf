@@ -470,7 +470,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setData((prev) => {
       const empty = createEmptyData()
       empty.settings.theme = prev.settings.theme
-      empty.profile = prev.profile
       return empty
     })
   }, [])

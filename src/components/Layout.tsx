@@ -32,7 +32,13 @@ const BOTTOM_ITEMS: { key: RouteKey; label: string; icon: string }[] = [
 
 export function Layout({ route, children }: LayoutProps) {
   const { data } = useStore()
-  const { openTransactionEditor, appSearchOpen, openAppSearch, closeAppSearch } = useUI()
+  const {
+    openTransactionEditor,
+    appSearchOpen,
+    openAppSearch,
+    closeAppSearch,
+    setSettingsTab,
+  } = useUI()
   const { resolved, isDark, setTheme } = useTheme()
   const [moreOpen, setMoreOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
@@ -64,21 +70,35 @@ export function Layout({ route, children }: LayoutProps) {
     return map
   }, [data.expenseCategories, data.incomeCategories])
 
+  const methodMap = useMemo(() => {
+    const map = new Map<string, string>()
+    for (const m of data.paymentMethods) {
+      map.set(m.id, m.name)
+    }
+    return map
+  }, [data.paymentMethods])
+
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase()
     if (!q) return []
     return data.transactions
       .filter((tx) => {
         const cat = categoryMap.get(tx.categoryId) ?? ''
+        const method = methodMap.get(tx.paymentMethodId) ?? ''
+        const amountStr = String(tx.amount)
         return (
           tx.name.toLowerCase().includes(q) ||
           tx.notes.toLowerCase().includes(q) ||
-          cat.toLowerCase().includes(q)
+          cat.toLowerCase().includes(q) ||
+          method.toLowerCase().includes(q) ||
+          tx.type.toLowerCase().includes(q) ||
+          tx.date.includes(q) ||
+          amountStr.includes(q)
         )
       })
       .sort((a, b) => b.date.localeCompare(a.date))
       .slice(0, 8)
-  }, [searchQuery, data.transactions, categoryMap])
+  }, [searchQuery, data.transactions, categoryMap, methodMap])
 
   const moneyRoutes = ROUTES.filter((item) => item.group === 'money')
   const manageRoutes = ROUTES.filter((item) => item.group === 'manage')
@@ -158,6 +178,7 @@ export function Layout({ route, children }: LayoutProps) {
             className="sidebar-profile"
             aria-label="Profile settings"
             title={profileName || 'Profile'}
+            onClick={() => setSettingsTab('preferences')}
           >
             <span className="sidebar-avatar">{renderAvatar(19)}</span>
             <span className="sidebar-profile-name">{profileName || 'Profile'}</span>
@@ -199,7 +220,12 @@ export function Layout({ route, children }: LayoutProps) {
             >
               {resolved === 'dark' ? <Sun size={19} /> : <Moon size={19} />}
             </button>
-            <a href="#/settings" className="topbar-avatar" aria-label="Profile settings">
+            <a
+              href="#/settings"
+              className="topbar-avatar"
+              aria-label="Profile settings"
+              onClick={() => setSettingsTab('preferences')}
+            >
               {renderAvatar(18)}
             </a>
           </div>

@@ -362,6 +362,8 @@ export function mergeData(
   }
 
   const adoptIdentity = !current.profile.name && Boolean(incoming.profile.name)
+  const adoptBudget =
+    current.profile.defaultMonthlyBudget <= 0 && incoming.profile.defaultMonthlyBudget > 0
 
   return {
     data: {
@@ -371,13 +373,22 @@ export function mergeData(
       incomeCategories: income.list,
       paymentMethods: methods.list,
       budgets,
-      profile: adoptIdentity
-        ? {
-            ...current.profile,
-            name: incoming.profile.name,
-            avatar: current.profile.avatar || incoming.profile.avatar,
-          }
-        : current.profile,
+      profile: {
+        ...current.profile,
+        name: adoptIdentity ? incoming.profile.name : current.profile.name,
+        avatar: current.profile.avatar || incoming.profile.avatar,
+        defaultMonthlyBudget: adoptBudget
+          ? incoming.profile.defaultMonthlyBudget
+          : current.profile.defaultMonthlyBudget,
+        monthStartDay:
+          current.profile.monthStartDay === 1 && incoming.profile.monthStartDay !== 1
+            ? incoming.profile.monthStartDay
+            : current.profile.monthStartDay,
+        dateFormat:
+          adoptIdentity && incoming.profile.dateFormat
+            ? incoming.profile.dateFormat
+            : current.profile.dateFormat,
+      },
     },
     stats,
   }

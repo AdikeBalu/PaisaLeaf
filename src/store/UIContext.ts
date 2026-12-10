@@ -2,6 +2,7 @@ import { createContext, useContext } from 'react'
 import type { Transaction, TransactionDraft } from '../types'
 
 export type ToastTone = 'success' | 'error' | 'info'
+export type SettingsTab = 'preferences' | 'backup'
 
 export interface ConfirmOptions {
   title: string
@@ -24,6 +25,8 @@ export interface UIContextValue {
   appSearchOpen: boolean
   openAppSearch: () => void
   closeAppSearch: () => void
+  settingsTab: SettingsTab
+  setSettingsTab: (tab: SettingsTab) => void
 }
 
 export const UIContext = createContext<UIContextValue | null>(null)

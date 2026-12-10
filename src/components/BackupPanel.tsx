@@ -166,7 +166,7 @@ export function BackupPanel() {
     const ok = await confirm({
       title: 'Erase everything?',
       description:
-        'Every transaction, budget and custom category will be removed from this device. Categories and payment methods return to their defaults. Download a backup first if you might want this data later.',
+        'Every transaction, budget, custom category, and profile detail will be removed from this device. Categories and payment methods return to their defaults. Download a backup first if you might want this data later.',
       confirmLabel: 'Erase all data',
       danger: true,
     })

@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PaisaLeaf — Calm clarity for everyday money</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <style>
+      :root {
+        --bg: #f4eee1;
+        --card: #fffdf7;
+        --card-soft: #f7f0e3;
+        --ink: #242018;
+        --ink-2: #4b4230;
+        --muted: #786b53;
+        --line: #e4d8c2;
+        --green: #3b6959;
+        --hero: #1d3029;
+        --hero-2: #121f1a;
+        --lime: #cce3d8;
+        --ease: cubic-bezier(0.32, 0.72, 0, 1);
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      main {
+        overflow-x: hidden;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      a { color: inherit; text-decoration: none; }
+
+      /* Floating Glass Navigation */
+      .nav-wrap {
+        position: fixed;
+        top: 18px;
+        left: 0;
+        right: 0;
+        z-index: 60;
+        display: flex;
+        justify-content: center;
+        padding: 0 20px;
+        pointer-events: none;
+      }
+
+      .nav-pill {
+        pointer-events: auto;
+        width: min(980px, 100%);
+        height: 62px;
+        padding: 0 10px 0 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border-radius: 999px;
+        background: rgba(255, 253, 247, 0.78);
+        backdrop-filter: blur(22px) saturate(170%);
+        -webkit-backdrop-filter: blur(22px) saturate(170%);
+        border: 1px solid rgba(41, 35, 24, 0.08);
+        box-shadow: 0 12px 32px -12px rgba(40, 30, 10, 0.14);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 18px;
+        letter-spacing: -0.04em;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: #243a32;
+        color: #cce3d8;
+      }
+
+      .brand-mark svg { width: 72%; height: 72%; }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink-2);
+      }
+
+      .nav-links a:hover { color: var(--green); }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 44px;
+        padding: 0 22px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        transition: transform 0.24s var(--ease), background-color 0.2s ease, box-shadow 0.24s ease;
+      }
+
+      .btn:active { transform: scale(0.96); }
+
+      .btn-dark {
+        background: #1d1d1f;
+        color: #ffffff;
+      }
+
+      .btn-dark:hover {
+        background: #333336;
+        transform: translateY(-1px);
+        box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.35);
+      }
+
+      .btn-light {
+        background: var(--card);
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+
+      .btn-light:hover {
+        background: var(--card-soft);
+        transform: translateY(-1px);
+      }
+
+      .container {
+        width: min(1240px, 100%);
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+
+      /* 1. ATTENTION: Editorial Split Hero */
+      .hero {
+        min-height: 100dvh;
+        padding: 132px 0 88px;
+        display: flex;
+        align-items: center;
+        background:
+          radial-gradient(60% 50% at 88% 18%, rgba(59, 105, 89, 0.12) 0%, transparent 70%),
+          radial-gradient(50% 45% at 10% 85%, rgba(204, 227, 216, 0.4) 0%, transparent 70%);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 0.9fr;
+        gap: 48px;
+        align-items: center;
+      }
+
+      .hero h1 {
+        margin: 0;
+        max-width: 1080px;
+        font-size: clamp(3rem, 5.2vw, 5.2rem);
+        font-weight: 800;
+        line-height: 1.04;
+        letter-spacing: -0.045em;
+      }
+
+      .inline-pill {
+        display: inline-block;
+        width: 92px;
+        height: 44px;
+        border-radius: 999px;
+        vertical-align: middle;
+        margin: 0 6px;
+        background-image: url('https://picsum.photos/seed/botanical-leaf/400/200');
+        background-size: cover;
+        background-position: center;
+        filter: saturate(0.75) contrast(1.05);
+        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+      }
+
+      .hero-sub {
+        margin: 24px 0 0;
+        max-width: 48ch;
+        font-size: 18px;
+        line-height: 1.6;
+        color: var(--ink-2);
+      }
+
+      .hero-ctas {
+        margin-top: 34px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .hero-visual {
+        position: relative;
+        border-radius: 28px;
+        padding: 32px;
+        background: linear-gradient(145deg, var(--hero) 0%, var(--hero-2) 100%);
+        color: #f4f8f6;
+        box-shadow: 0 32px 72px -24px rgba(18, 31, 26, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .hero-visual-top {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(244, 248, 246, 0.6);
+      }
+
+      .hero-visual-num {
+        margin: 34px 0 28px;
+        font-size: clamp(34px, 3.8vw, 48px);
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hero-visual-bars {
+        display: grid;
+        gap: 12px;
+      }
+
+      .bar-row {
+        display: grid;
+        grid-template-columns: 90px 1fr 72px;
+        align-items: center;
+        gap: 12px;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .bar-track {
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+      }
+
+      .bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: var(--lime);
+      }
+
+      /* Marquee */
+      .marquee {
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: var(--card);
+        padding: 20px 0;
+        overflow: hidden;
+      }
+
+      .marquee-track {
+        display: flex;
+        gap: 56px;
+        width: max-content;
+        animation: marquee 28s linear infinite;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: var(--muted);
+      }
+
+      @keyframes marquee {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+      }
+
+      /* Sections */
+      .chapter {
+        padding: 128px 0;
+      }
+
+      .chapter-head {
+        max-width: 760px;
+        margin-bottom: 48px;
+      }
+
+      .chapter-head h2 {
+        margin: 0;
+        font-size: clamp(2.1rem, 3.6vw, 3.4rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1.08;
+      }
+
+      .chapter-head p {
+        margin: 16px 0 0;
+        font-size: 17px;
+        line-height: 1.6;
+        color: var(--ink-2);
+      }
+
+      /* 2. INTEREST: Gapless 4x2 Dense Bento Grid */
+      .bento {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-auto-rows: 220px;
+        grid-auto-flow: dense;
+        gap: 16px;
+      }
+
+      .bento-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 24px;
+        padding: 28px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: transform 0.35s var(--ease), box-shadow 0.35s ease;
+      }
+
+      .bento-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 20px 44px -20px rgba(40, 30, 10, 0.16);
+      }
+
+      .bento-2x2 { grid-column: span 2; grid-row: span 2; }
+      .bento-2x1 { grid-column: span 2; grid-row: span 1; }
+      .bento-1x1 { grid-column: span 1; grid-row: span 1; }
+
+      .bento-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.16;
+        filter: grayscale(40%) contrast(1.1);
+        transition: transform 0.7s ease-out;
+      }
+
+      .bento-card:hover .bento-img {
+        transform: scale(1.05);
+      }
+
+      .bento-card h3 {
+        position: relative;
+        margin: 0;
+        font-size: 22px;
+        font-weight: 750;
+        letter-spacing: -0.025em;
+      }
+
+      .bento-card p {
+        position: relative;
+        margin: 8px 0 0;
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: var(--ink-2);
+        max-width: 40ch;
+      }
+
+      .bento-big {
+        position: relative;
+        font-size: clamp(32px, 3.6vw, 48px);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        color: var(--green);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* 3. DESIRE: GSAP Scrubbing Statement + Horizontal Accordion */
+      .scrub-wrap {
+        padding: 112px 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: var(--card);
+      }
+
+      .scrub-text {
+        max-width: 960px;
+        margin: 0 auto;
+        font-size: clamp(1.9rem, 3.4vw, 3.1rem);
+        font-weight: 750;
+        line-height: 1.25;
+        letter-spacing: -0.035em;
+      }
+
+      .scrub-word {
+        display: inline-block;
+        opacity: 0.16;
+        margin-right: 0.24em;
+      }
+
+      .accordion {
+        display: flex;
+        gap: 14px;
+        height: 360px;
+      }
+
+      .acc-slice {
+        flex: 1;
+        position: relative;
+        overflow: hidden;
+        border-radius: 22px;
+        padding: 26px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        cursor: pointer;
+        transition: flex 0.55s var(--ease), background-color 0.3s ease;
+      }
+
+      .acc-slice:hover {
+        flex: 2.3;
+        background: #243a32;
+        color: #f4f8f6;
+      }
+
+      .acc-slice h3 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 750;
+        letter-spacing: -0.02em;
+      }
+
+      .acc-slice p {
+        margin: 8px 0 0;
+        font-size: 14px;
+        line-height: 1.5;
+        opacity: 0.8;
+      }
+
+      /* 4. ACTION: Closing CTA */
+      .cta-chapter {
+        padding: 110px 0 128px;
+      }
+
+      .cta-box {
+        border-radius: 32px;
+        padding: 72px 48px;
+        background: linear-gradient(145deg, var(--hero) 0%, var(--hero-2) 100%);
+        color: #f4f8f6;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        flex-wrap: wrap;
+      }
+
+      .cta-box h2 {
+        margin: 0;
+        max-width: 640px;
+        font-size: clamp(2.1rem, 3.8vw, 3.4rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1.06;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 32px 0 48px;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      @media (max-width: 960px) {
+        .hero-grid { grid-template-columns: 1fr; }
+        .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
+        .bento-2x2, .bento-2x1, .bento-1x1 { grid-column: span 1; grid-row: span 1; }
+        .accordion { flex-direction: column; height: auto; }
+        .nav-links { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="nav-wrap">
+      <nav class="nav-pill" aria-label="Primary">
+        <a href="#" class="brand">
+          <span class="brand-mark">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path
+                d="M18 22h21c6 0 10-4.5 10-10-6 0-10.5 3.5-11 10M18 30.5h19M23.5 22c5.5 0 9 3 9 7.6 0 4.5-3.5 7.5-9.2 7.5H19l14 14.9"
+                stroke="currentColor"
+                stroke-width="3.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>PaisaLeaf</span>
+        </a>
+        <div class="nav-links">
+          <a href="#features">Ledger</a>
+          <a href="#philosophy">Philosophy</a>
+          <a href="#workflows">Workflows</a>
+        </div>
+        <a href="/#/dashboard" class="btn btn-dark">Open App</a>
+      </nav>
+    </div>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1>Calm clarity <span class="inline-pill" aria-hidden="true"></span> for everyday money.</h1>
+            <p class="hero-sub">
+              A local-first personal finance workspace built for India. Track UPI, cards, budgets, and monthly cashflow without cloud lock-in or visual noise.
+            </p>
+            <div class="hero-ctas">
+              <a href="/#/dashboard" class="btn btn-dark">Launch PaisaLeaf</a>
+              <a href="#features" class="btn btn-light">Explore Architecture</a>
+            </div>
+          </div>
+
+          <div class="hero-visual gsap-scale">
+            <div class="hero-visual-top">
+              <span>December Cashflow</span>
+              <span>On Device</span>
+            </div>
+            <div class="hero-visual-num">₹2,48,940.00</div>
+            <div class="hero-visual-bars">
+              <div class="bar-row">
+                <span>Groceries</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 64%"></div></div>
+                <span>₹9,420</span>
+              </div>
+              <div class="bar-row">
+                <span>Housing</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 82%"></div></div>
+                <span>₹22,000</span>
+              </div>
+              <div class="bar-row">
+                <span>SIP &amp; Save</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 90%"></div></div>
+                <span>₹25,000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Local-First IndexedDB</span>
+          <span>Indian Rupee Grouping (1,00,000)</span>
+          <span>Zero Cloud Accounts</span>
+          <span>Instant JSON &amp; Excel Backups</span>
+          <span>Custom Financial Month Start</span>
+          <span>Offline PWA Ready</span>
+          <span>Local-First IndexedDB</span>
+          <span>Indian Rupee Grouping (1,00,000)</span>
+          <span>Zero Cloud Accounts</span>
+          <span>Instant JSON &amp; Excel Backups</span>
+          <span>Custom Financial Month Start</span>
+          <span>Offline PWA Ready</span>
+        </div>
+      </div>
+
+      <section class="chapter" id="features">
+        <div class="container">
+          <div class="chapter-head">
+            <h2>Built like a quiet instrument, not a noisy feed.</h2>
+            <p>Every view is structured to answer one question fast: where did the money go, and how much room is left this month.</p>
+          </div>
+
+          <div class="bento">
+            <article class="bento-card bento-2x2 gsap-scale">
+              <img class="bento-img" src="https://picsum.photos/seed/minimal-desk/1200/900" alt="Minimal workspace ledger" />
+              <div class="bento-big">100% Local</div>
+              <div>
+                <h3>Your ledger never leaves your browser</h3>
+                <p>Transactions, budgets, and profile preferences live in IndexedDB with one-click JSON, CSV, and multi-sheet Excel exports.</p>
+              </div>
+            </article>
+
+            <article class="bento-card bento-2x1 gsap-scale">
+              <h3>Custom Salary Cycle</h3>
+              <p>Start your financial month on the 1st, 5th, or 25th — every chart, budget, and insight shifts cleanly with your payday.</p>
+            </article>
+
+            <article class="bento-card bento-1x1 gsap-scale">
+              <div class="bento-big">₹1,00,000</div>
+              <div>
+                <h3>True Lakh Formatting</h3>
+                <p>Native en-IN grouping everywhere you type and read.</p>
+              </div>
+            </article>
+
+            <article class="bento-card bento-1x1 gsap-scale">
+              <div class="bento-big">6 Views</div>
+              <div>
+                <h3>Zero Clutter</h3>
+                <p>Dashboard, Ledger, Budgets, Reports, Categories, Settings.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="scrub-wrap" id="philosophy">
+        <div class="container">
+          <p class="scrub-text" id="scrubParagraph">
+            Money software should feel like opening a crisp paper notebook on a Sunday morning. Quiet typography, honest numbers, and instant control over every rupee you earn, spend, and save.
+          </p>
+        </div>
+      </section>
+
+      <section class="chapter" id="workflows">
+        <div class="container">
+          <div class="chapter-head">
+            <h2>Four workflows, refined down to the millisecond.</h2>
+          </div>
+
+          <div class="accordion">
+            <div class="acc-slice">
+              <h3>Quick Capture</h3>
+              <p>Log an expense from the dashboard or global shortcut in under three seconds.</p>
+            </div>
+            <div class="acc-slice">
+              <h3>Smart Merge Restore</h3>
+              <p>Restore any renamed JSON backup without duplicating existing transactions.</p>
+            </div>
+            <div class="acc-slice">
+              <h3>Category Budgets</h3>
+              <p>Spot overspending early with calm pace indicators and remaining daily allowance.</p>
+            </div>
+            <div class="acc-slice">
+              <h3>Global Search</h3>
+              <p>Find any entry instantly by merchant, category, payment method, date, or amount.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-chapter">
+        <div class="container">
+          <div class="cta-box gsap-scale">
+            <h2>Ready for a calmer way to track your rupees?</h2>
+            <a href="/#/dashboard" class="btn btn-light">Open PaisaLeaf</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <span>PaisaLeaf · Local-First Personal Finance</span>
+        <span>
+          <a href="/#/dashboard">Dashboard</a> ·
+          <a href="/#/transactions">Transactions</a> ·
+          <a href="/#/settings">Settings</a>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        if (!window.gsap || !window.ScrollTrigger) return;
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Split scrub paragraph into word spans
+        const p = document.getElementById('scrubParagraph');
+        const words = p.textContent.trim().split(/\s+/);
+        p.innerHTML = words.map((w) => `<span class="scrub-word">${w}</span>`).join('');
+
+        gsap.to('.scrub-word', {
+          opacity: 1,
+          stagger: 0.08,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#philosophy',
+            start: 'top 72%',
+            end: 'bottom 45%',
+            scrub: true,
+          },
+        });
+
+        gsap.utils.toArray('.gsap-scale').forEach((el) => {
+          gsap.fromTo(
+            el,
+            { scale: 0.94, opacity: 0.7 },
+            {
+              scale: 1,
+              opacity: 1,
+              duration: 0.7,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 86%',
+                once: true,
+              },
+            },
+          );
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,9 +1,9 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Camera, CaretDown, Trash, UserCircle } from '@phosphor-icons/react'
 import { useStore } from '../store/StoreProvider'
 import { useUI } from '../store/UIContext'
 import { DATE_FORMATS } from '../lib/date'
-import { amountInputValue, parseAmount } from '../lib/format'
+import { amountInputValue, formatIndianInput, parseAmount } from '../lib/format'
 import { fileToAvatar } from '../lib/avatar'
 import { DEFAULT_PROFILE } from '../lib/data'
 import type { DateFormat } from '../types'
@@ -17,10 +17,23 @@ export function ProfilePanel() {
   const [name, setName] = useState(profile.name)
   const [dateFormat, setDateFormat] = useState<DateFormat>(profile.dateFormat)
   const [budget, setBudget] = useState(
-    profile.defaultMonthlyBudget > 0 ? amountInputValue(profile.defaultMonthlyBudget) : '',
+    profile.defaultMonthlyBudget > 0
+      ? formatIndianInput(amountInputValue(profile.defaultMonthlyBudget))
+      : '',
   )
   const [monthStartDay, setMonthStartDay] = useState(profile.monthStartDay)
   const [busy, setBusy] = useState(false)
+
+  useEffect(() => {
+    setName(profile.name)
+    setDateFormat(profile.dateFormat)
+    setBudget(
+      profile.defaultMonthlyBudget > 0
+        ? formatIndianInput(amountInputValue(profile.defaultMonthlyBudget))
+        : '',
+    )
+    setMonthStartDay(profile.monthStartDay)
+  }, [profile.name, profile.dateFormat, profile.defaultMonthlyBudget, profile.monthStartDay])
 
   const avatarLetter = profile.name.trim().charAt(0).toUpperCase()
 
@@ -122,7 +135,7 @@ export function ProfilePanel() {
             className="input"
             inputMode="decimal"
             value={budget}
-            onChange={(event) => setBudget(event.target.value)}
+            onChange={(event) => setBudget(formatIndianInput(event.target.value))}
             placeholder="e.g. 60,000"
           />
         </div>

@@ -5,6 +5,7 @@ import { useStore } from './StoreProvider'
 import {
   UIContext,
   type ConfirmOptions,
+  type SettingsTab,
   type ToastTone,
   type UIContextValue,
 } from './UIContext'
@@ -38,6 +39,7 @@ export function UIProvider({ children }: { children: ReactNode }) {
   const [confirmState, setConfirmState] = useState<ConfirmState | null>(null)
   const [editor, setEditor] = useState<EditorState | null>(null)
   const [appSearchOpen, setAppSearchOpen] = useState(false)
+  const [settingsTab, setSettingsTab] = useState<SettingsTab>('preferences')
   const toastId = useRef(0)
   const editorKey = useRef(0)
 
@@ -101,6 +103,8 @@ export function UIProvider({ children }: { children: ReactNode }) {
       appSearchOpen,
       openAppSearch,
       closeAppSearch,
+      settingsTab,
+      setSettingsTab,
     }),
     [
       selectedMonth,
@@ -111,6 +115,7 @@ export function UIProvider({ children }: { children: ReactNode }) {
       appSearchOpen,
       openAppSearch,
       closeAppSearch,
+      settingsTab,
     ],
   )
 

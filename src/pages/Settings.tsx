@@ -10,6 +10,7 @@ import {
 import type { PaymentMethod } from '../types'
 import { useStore } from '../store/StoreProvider'
 import { useUI } from '../store/UIContext'
+import type { SettingsTab } from '../store/UIContext'
 import { countByPaymentMethod } from '../lib/analytics'
 import { pluralize } from '../lib/format'
 import { PageHeader } from '../components/PageHeader'
@@ -19,8 +20,6 @@ import { ProfilePanel } from '../components/ProfilePanel'
 import { Logo } from '../components/Logo'
 import { Icon, PAYMENT_ICON_OPTIONS, paymentIconFor } from '../components/Icon'
 
-type SettingsTab = 'preferences' | 'backup'
-
 const TABS: { key: SettingsTab; label: string }[] = [
   { key: 'preferences', label: 'Preferences' },
   { key: 'backup', label: 'Backup & restore' },
@@ -28,8 +27,7 @@ const TABS: { key: SettingsTab; label: string }[] = [
 
 export function Settings() {
   const { data, deletePaymentMethod } = useStore()
-  const { toast, confirm } = useUI()
-  const [tab, setTab] = useState<SettingsTab>('preferences')
+  const { toast, confirm, settingsTab: tab, setSettingsTab: setTab } = useUI()
   const [paymentEditing, setPaymentEditing] = useState<PaymentMethod | 'new' | null>(null)
 
   const handleDeleteMethod = async (method: PaymentMethod) => {

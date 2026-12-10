@@ -167,7 +167,7 @@ export function Dashboard() {
     .slice(0, 3)
 
   const profileName = data.profile.name.trim()
-  const pageTitle = profileName ? `Welcome back, ${profileName} 👋` : 'Dashboard'
+  const pageTitle = profileName ? `Welcome back, ${profileName}` : 'Dashboard'
 
   return (
     <>

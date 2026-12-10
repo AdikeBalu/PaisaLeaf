@@ -8,17 +8,13 @@ export function Logo({ size = 36, showWordmark = true, showTagline = false }: Lo
   return (
     <span className="logo">
       <span className="logo-mark" style={{ width: size, height: size }}>
-        <svg viewBox="0 0 64 64" role="img" aria-label="PaisaLeaf logo">
+        <svg viewBox="0 0 64 64" fill="none" role="img" aria-label="PaisaLeaf logo">
           <path
-            d="M32 12c11.5 5.3 18 13.8 18 24.1C50 46.3 42.9 53 32 53S14 46.3 14 36.1C14 25.8 20.5 17.3 32 12Z"
-            fill="currentColor"
-          />
-          <path
-            d="M32 20.5v25M32 32c5.2-.9 9.1-3.7 11.3-8.2M32 40.5c-5.2-.9-8.6-3.7-10.8-8.2"
-            fill="none"
-            stroke="var(--logo-mark-bg)"
-            strokeWidth="2.6"
+            d="M18 22h21c6 0 10-4.5 10-10-6 0-10.5 3.5-11 10M18 30.5h19M23.5 22c5.5 0 9 3 9 7.6 0 4.5-3.5 7.5-9.2 7.5H19l14 14.9"
+            stroke="currentColor"
+            strokeWidth="3.8"
             strokeLinecap="round"
+            strokeLinejoin="round"
           />
         </svg>
       </span>

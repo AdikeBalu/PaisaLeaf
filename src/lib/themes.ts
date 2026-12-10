@@ -19,9 +19,9 @@ export const THEMES: ThemeMeta[] = [
   {
     key: 'dark',
     label: 'Dark',
-    description: 'Stone gray and sage teal',
+    description: 'Obsidian dark and emerald',
     dark: true,
-    themeColor: '#1B1D1F',
+    themeColor: '#0B0B0D',
   },
 ]
 
