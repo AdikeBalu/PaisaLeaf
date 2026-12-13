@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — PaisaLeaf</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f4eee1;
+        --card: #fffdf7;
+        --ink: #242018;
+        --ink-2: #4b4230;
+        --muted: #786b53;
+        --line: #e4d8c2;
+        --green: #3b6959;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 40px 20px 64px;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 28px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 18px;
+        letter-spacing: -0.03em;
+      }
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        display: grid;
+        place-items: center;
+        background: #243a32;
+        color: #cce3d8;
+        flex-shrink: 0;
+      }
+      .brand-mark svg { width: 72%; height: 72%; }
+      .nav-links {
+        display: flex;
+        gap: 16px;
+        font-size: 14px;
+      }
+      .nav-links a {
+        color: var(--green);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .nav-links a:hover { text-decoration: underline; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 32px 28px;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 28px;
+        letter-spacing: -0.02em;
+      }
+      .updated {
+        margin: 0 0 24px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      h2 {
+        margin: 28px 0 8px;
+        font-size: 18px;
+        color: var(--ink);
+      }
+      p, li {
+        color: var(--ink-2);
+        font-size: 15px;
+      }
+      ul { padding-left: 20px; }
+      li + li { margin-top: 6px; }
+      code {
+        background: #f1e9d7;
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      a { color: var(--green); }
+      @media (max-width: 600px) {
+        .card { padding: 24px 18px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path
+                d="M18 22h21c6 0 10-4.5 10-10-6 0-10.5 3.5-11 10M18 30.5h19M23.5 22c5.5 0 9 3 9 7.6 0 4.5-3.5 7.5-9.2 7.5H19l14 14.9"
+                stroke="currentColor"
+                stroke-width="3.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>PaisaLeaf</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/terms.html">Terms of Service</a>
+          <a href="/">Open App</a>
+        </nav>
+      </header>
+
+      <main class="card">
+        <h1>Privacy Policy</h1>
+        <p class="updated">Last updated: December 10, 2026</p>
+
+        <p>
+          PaisaLeaf is a local-first personal finance tracker. Your privacy is central to how the
+          application is built: there is no PaisaLeaf account system, no backend database, and no
+          analytics or advertising tracking.
+        </p>
+
+        <h2>1. Data Stored on Your Device</h2>
+        <p>
+          All financial records you create—including transactions, categories, payment methods,
+          budgets, profile preferences, and theme settings—are stored locally on your device using
+          your browser or desktop app storage (IndexedDB and <code>localStorage</code>). PaisaLeaf
+          never transmits this data to PaisaLeaf servers.
+        </p>
+
+        <h2>2. Optional Google Drive Backup</h2>
+        <p>
+          PaisaLeaf offers an optional Google Drive backup feature so you can save and restore your
+          own ledger backups across devices. Google Drive is never accessed unless you explicitly
+          choose to connect your Google account.
+        </p>
+        <ul>
+          <li>
+            <strong>Scopes requested:</strong> <code>openid</code>, <code>email</code> (to display
+            which Google account is connected), and
+            <code>https://www.googleapis.com/auth/drive.file</code>.
+          </li>
+          <li>
+            <strong>Strict file-level access:</strong> The <code>drive.file</code> permission only
+            allows PaisaLeaf to create, read, and manage the backup files it creates inside your
+            <code>PaisaLeaf backups</code> folder. PaisaLeaf cannot view, edit, or delete any other
+            files in your Google Drive.
+          </li>
+          <li>
+            <strong>How tokens are handled:</strong> In the web app, OAuth access tokens are kept
+            only in memory for the active session. In the Windows desktop app, refresh tokens are
+            encrypted locally on your device using the operating system credential store
+            (<code>safeStorage</code>) solely to support your chosen automatic backup schedule.
+          </li>
+          <li>
+            <strong>Revoking access:</strong> You can disconnect Google Drive at any time from
+            <strong>Settings → Backup &amp; restore</strong>, or revoke PaisaLeaf's access in your
+            <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer"
+              >Google Account permissions</a
+            >.
+          </li>
+        </ul>
+
+        <h2>3. Google API Limited Use Disclosure</h2>
+        <p>
+          PaisaLeaf's use and transfer to any other app of information received from Google APIs
+          will adhere to the
+          <a
+            href="https://developers.google.com/terms/api-services-user-data-policy"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Google API Services User Data Policy</a
+          >, including the Limited Use requirements. Google user data is used solely to provide
+          user-initiated backup and restore functionality and is never sold, shared with third
+          parties, used for advertising, or used to train AI/ML models.
+        </p>
+
+        <h2>4. Data Deletion</h2>
+        <p>
+          Because your data lives on your device and (if enabled) in your personal Google Drive, you
+          are in full control. You can erase all local data at any time in
+          <strong>Settings → Backup &amp; restore → Erase all data</strong>, and delete any backup
+          files directly from your Google Drive.
+        </p>
+
+        <h2>5. Contact</h2>
+        <p>
+          For privacy questions or support, please open an issue on the
+          <a href="https://github.com/AdikeBalu/PaisaLeaf" target="_blank" rel="noopener noreferrer"
+            >PaisaLeaf GitHub repository</a
+          >.
+        </p>
+      </main>
+    </div>
+  </body>
+</html>

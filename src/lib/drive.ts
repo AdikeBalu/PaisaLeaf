@@ -83,6 +83,22 @@ interface GoogleAccountsOAuth2 {
   }) => GisTokenClient
 }
 
+interface DesktopDriveTokenResult {
+  accessToken: string
+  expiresIn: number
+  email?: string | null
+}
+
+interface PaisaLeafDesktopBridge {
+  isDriveConfigured: () => boolean
+  requestDriveToken: (options?: {
+    silent?: boolean
+    forceConsent?: boolean
+    selectAccount?: boolean
+  }) => Promise<DesktopDriveTokenResult>
+  disconnectDrive: () => Promise<void>
+}
+
 declare global {
   interface Window {
     google?: {
@@ -90,7 +106,27 @@ declare global {
         oauth2?: GoogleAccountsOAuth2
       }
     }
+    paisaleafDesktop?: PaisaLeafDesktopBridge
   }
+}
+
+function getDesktopBridge(): PaisaLeafDesktopBridge | null {
+  if (typeof window === 'undefined') return null
+  return window.paisaleafDesktop ?? null
+}
+
+function mapDesktopError(err: unknown): DriveError {
+  const raw = err instanceof Error ? err.message : ''
+  const marker = 'PAISALEAF_DRIVE:'
+  const idx = raw.indexOf(marker)
+  if (idx !== -1) {
+    const rest = raw.slice(idx + marker.length)
+    const sep = rest.indexOf(':')
+    const code = (sep === -1 ? rest : rest.slice(0, sep)) as DriveErrorCode
+    const msg = sep === -1 ? 'Google sign-in could not be completed.' : rest.slice(sep + 1)
+    return new DriveError(code || 'unknown', msg)
+  }
+  return new DriveError('unknown', 'Google sign-in could not be completed. Please try again.')
 }
 
 function getClientId(): string {
@@ -99,6 +135,8 @@ function getClientId(): string {
 }
 
 export function isDriveConfigured(): boolean {
+  const desktop = getDesktopBridge()
+  if (desktop) return desktop.isDriveConfigured()
   return getClientId().length > 0
 }
 
@@ -261,6 +299,35 @@ export async function requestDriveToken(options?: {
   forceConsent?: boolean
   selectAccount?: boolean
 }): Promise<string> {
+  const desktop = getDesktopBridge()
+  if (desktop) {
+    ensureOnline()
+    if (!options?.forceConsent && !options?.selectAccount && hasDriveToken() && accessToken) {
+      return accessToken
+    }
+    let result: DesktopDriveTokenResult
+    try {
+      result = await desktop.requestDriveToken(options)
+    } catch (err) {
+      throw mapDesktopError(err)
+    }
+    const expiresIn =
+      typeof result.expiresIn === 'number' && result.expiresIn > 0 ? result.expiresIn : 3600
+    accessToken = result.accessToken
+    tokenExpiresAt = Date.now() + Math.max(60, expiresIn - 60) * 1000
+    if (result.email) {
+      sessionEmail = result.email
+      setRememberedDriveEmail(result.email)
+    } else if (!sessionEmail || options?.selectAccount) {
+      const email = await fetchUserEmail(result.accessToken)
+      if (email) {
+        sessionEmail = email
+        setRememberedDriveEmail(email)
+      }
+    }
+    return result.accessToken
+  }
+
   const clientId = getClientId()
   if (!clientId) {
     throw new DriveError('not_configured', 'Google Drive backup is not configured in this build.')
@@ -357,6 +424,11 @@ export async function disconnectDrive(): Promise<void> {
   const tokenToRevoke = accessToken
   clearMemorySession()
   setRememberedDriveEmail(null)
+
+  const desktop = getDesktopBridge()
+  if (desktop) {
+    await desktop.disconnectDrive().catch(() => {})
+  }
 
   if (!tokenToRevoke) return
   try {

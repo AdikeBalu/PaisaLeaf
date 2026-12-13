@@ -4,12 +4,14 @@ node_modules/
 # Build output
 dist/
 dist-ssr/
+release/
 *.tsbuildinfo
 
 # Environment variables & secrets
 .env
 .env.*
 !.env.example
+electron/oauth.config.json
 
 # Logs
 logs/
@@ -36,3 +38,8 @@ docs/
 scripts/
 agents.md
 start-paisaleaf.bat
+Notes.txt
+*.zip
+
+.vercel
+.env*

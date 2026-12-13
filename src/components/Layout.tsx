@@ -234,6 +234,19 @@ export function Layout({ route, children }: LayoutProps) {
         <main className="page" id="main" tabIndex={-1} key={route}>
           {children}
         </main>
+
+        <footer className="app-footer">
+          <span>PaisaLeaf · Local-first personal finance</span>
+          <span className="app-footer-links">
+            <a href="./privacy.html" target="_blank" rel="noopener noreferrer">
+              Privacy Policy
+            </a>
+            <span aria-hidden="true">·</span>
+            <a href="./terms.html" target="_blank" rel="noopener noreferrer">
+              Terms of Service
+            </a>
+          </span>
+        </footer>
       </div>
 
       <nav className="bottom-nav" aria-label="Primary">

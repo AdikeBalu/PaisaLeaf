@@ -62,8 +62,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
-        // Never cache API-like responses or anything outside the app shell.
-        navigateFallbackDenylist: [/^\/api\//],
+        // Never cache API-like responses or static legal/landing HTML pages as app shell.
+        navigateFallbackDenylist: [/^\/api\//, /^\/(?:privacy|terms|landing)\.html$/],
       },
       devOptions: {
         enabled: false,

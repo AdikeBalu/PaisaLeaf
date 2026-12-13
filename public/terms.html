@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terms of Service — PaisaLeaf</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f4eee1;
+        --card: #fffdf7;
+        --ink: #242018;
+        --ink-2: #4b4230;
+        --muted: #786b53;
+        --line: #e4d8c2;
+        --green: #3b6959;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 40px 20px 64px;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 28px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 18px;
+        letter-spacing: -0.03em;
+      }
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        display: grid;
+        place-items: center;
+        background: #243a32;
+        color: #cce3d8;
+        flex-shrink: 0;
+      }
+      .brand-mark svg { width: 72%; height: 72%; }
+      .nav-links {
+        display: flex;
+        gap: 16px;
+        font-size: 14px;
+      }
+      .nav-links a {
+        color: var(--green);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .nav-links a:hover { text-decoration: underline; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 32px 28px;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 28px;
+        letter-spacing: -0.02em;
+      }
+      .updated {
+        margin: 0 0 24px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      h2 {
+        margin: 28px 0 8px;
+        font-size: 18px;
+        color: var(--ink);
+      }
+      p, li {
+        color: var(--ink-2);
+        font-size: 15px;
+      }
+      ul { padding-left: 20px; }
+      li + li { margin-top: 6px; }
+      a { color: var(--green); }
+      @media (max-width: 600px) {
+        .card { padding: 24px 18px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path
+                d="M18 22h21c6 0 10-4.5 10-10-6 0-10.5 3.5-11 10M18 30.5h19M23.5 22c5.5 0 9 3 9 7.6 0 4.5-3.5 7.5-9.2 7.5H19l14 14.9"
+                stroke="currentColor"
+                stroke-width="3.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>PaisaLeaf</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/">Open App</a>
+        </nav>
+      </header>
+
+      <main class="card">
+        <h1>Terms of Service</h1>
+        <p class="updated">Last updated: December 10, 2026</p>
+
+        <p>
+          By using PaisaLeaf (web application or Windows desktop application), you agree to these
+          Terms of Service.
+        </p>
+
+        <h2>1. Personal Use &amp; No Financial Advice</h2>
+        <p>
+          PaisaLeaf is a personal expense tracking and budgeting tool provided for informational and
+          organizational purposes only. Nothing in PaisaLeaf constitutes financial, tax, legal, or
+          investment advice.
+        </p>
+
+        <h2>2. Local Data &amp; Backups</h2>
+        <p>
+          PaisaLeaf stores your financial records locally on your device. Because PaisaLeaf does not
+          operate a cloud server holding your data, you are responsible for maintaining your own
+          backups (via JSON/CSV/XLSX export or optional Google Drive backup) before clearing
+          browser storage, uninstalling the app, or switching devices.
+        </p>
+
+        <h2>3. Third-Party Services</h2>
+        <p>
+          If you choose to connect Google Drive for backups, your use of Google Drive is also
+          subject to Google's Terms of Service and Privacy Policy. You may disconnect Google Drive
+          at any time.
+        </p>
+
+        <h2>4. Disclaimer of Warranties</h2>
+        <p>
+          PaisaLeaf is provided "as is" and "as available", without warranties of any kind, express
+          or implied. To the fullest extent permitted by law, the maintainers are not liable for
+          any data loss, inaccuracies, or indirect damages arising from use of the application.
+        </p>
+
+        <h2>5. Contact</h2>
+        <p>
+          Questions regarding these terms can be raised on the
+          <a href="https://github.com/AdikeBalu/PaisaLeaf" target="_blank" rel="noopener noreferrer"
+            >PaisaLeaf GitHub repository</a
+          >.
+        </p>
+      </main>
+    </div>
+  </body>
+</html>

@@ -22,6 +22,7 @@ PaisaLeaf is a fast, client-only personal finance web app and Progressive Web Ap
 | **Reports & Insights** | Hand-crafted responsive SVG charts (donut, grouped bars, area, savings, sparkline) and rule-based insights including recurring expense detection |
 | **Categories & Payment Methods** | Custom categories and payment methods with Phosphor icons and safe record reassignment when deleting items in use |
 | **Backup & Restore** | Full JSON backup (works even if renamed) and strict-validated restore with **Merge** (skips duplicates and restores missing profile/budget details) or **Replace** modes, plus full **Erase all data** reset |
+| **Google Drive Backup** | Optional WhatsApp-style Drive backup (manual, daily, or weekly) using `drive.file` scope when `VITE_GOOGLE_CLIENT_ID` is configured |
 | **CSV / Excel Import & Export** | Export to CSV or `.xlsx`, and import spreadsheets via a column-mapping wizard with automatic duplicate detection |
 | **Themes, Motion & Offline PWA** | Light (*Soft beige & sage teal*) and Dark (*Obsidian dark & emerald*) themes, Apple-minimal spring transitions, responsive mobile/desktop UI, and offline app-shell caching |
 | **Showcase Landing Page** | Dedicated editorial landing page at `/landing.html` with GSAP ScrollTrigger animations and a dense bento grid |
@@ -37,7 +38,7 @@ PaisaLeaf is a fast, client-only personal finance web app and Progressive Web Ap
 
 ## 🔒 Privacy & Architecture
 
-- **Zero backend:** No authentication, no telemetry, no analytics, and no external API requests during normal use.
+- **Zero backend:** No PaisaLeaf servers, no authentication, no telemetry, and no analytics. The only optional network feature is user-initiated Google Drive backup, which communicates directly with Google APIs.
 - **Dual local persistence:** Data is stored in **IndexedDB** (`paisaleaf`) with a synchronous **`localStorage`** mirror (`paisaleaf:data:v1`). On startup, the newer timestamp wins, and IndexedDB errors gracefully fall back to `localStorage`.
 - **Safe data handling:**
   - Sample data is isolated with a `sample` flag and can be cleared without touching your real transactions.
@@ -86,7 +87,8 @@ npm run preview
 
 ```text
 PaisaLeaf/
-├─ public/                  # Favicon, PWA icons (5D Monoline Ribbon), and landing.html
+├─ electron/                # Windows desktop shell (Electron + PKCE Drive OAuth bridge)
+├─ public/                  # Favicon, PWA icons (5D Monoline Ribbon), landing, privacy & terms pages
 ├─ src/
 │  ├─ components/           # Shared UI, modals, charts, import/backup wizards
 │  ├─ pages/                # Dashboard, Transactions, Budgets, Reports, Categories, Settings

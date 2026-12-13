@@ -27,6 +27,11 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>
 }
 
+const isDesktopApp =
+  typeof window !== 'undefined' &&
+  (window.location.protocol === 'file:' ||
+    (typeof navigator !== 'undefined' && /Electron/i.test(navigator.userAgent)))
+
 /**
  * Install, offline and update surfaces. The service worker only precaches the
  * app shell; it never touches localStorage or IndexedDB, so an update can never
@@ -64,7 +69,7 @@ export function PWAStatus() {
     offlineReady: [offlineReady, setOfflineReady],
     needRefresh: [needRefresh, setNeedRefresh],
     updateServiceWorker,
-  } = useRegisterSW({ immediate: true })
+  } = useRegisterSW({ immediate: !isDesktopApp })
 
   useEffect(() => {
     const goOnline = () => setOffline(false)
@@ -93,6 +98,8 @@ export function PWAStatus() {
     if (choice.outcome === 'accepted') setInstallEvent(null)
     setInstallDismissed(true)
   }
+
+  if (isDesktopApp) return null
 
   const showInstall = Boolean(installEvent) && !installDismissed
   const showReady = offlineReady && !readyDismissed

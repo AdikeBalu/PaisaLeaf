@@ -588,6 +588,37 @@ svg {
   animation: page-in 0.38s var(--ease-spring) both;
 }
 
+.app-footer {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 18px 36px 28px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.app-footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-footer-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.app-footer-links a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
 .mobile-topbar,
 .bottom-nav {
   display: none;
@@ -4408,6 +4439,10 @@ input[type='date']::-webkit-calendar-picker-indicator:hover {
 
   .page {
     padding: 22px 20px calc(96px + env(safe-area-inset-bottom));
+  }
+
+  .app-footer {
+    padding: 16px 20px calc(92px + env(safe-area-inset-bottom));
   }
 
   .page-header:has(.month-switcher) {
